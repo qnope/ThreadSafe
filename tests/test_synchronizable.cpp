@@ -155,3 +155,5 @@ static_assert(!is_synchronizable_v<const Node> &&
 static_assert(is_synchronizable_v<const ImmutableNode>,
               "is_synchronizable — the macro on a const type asserts read-only "
               "sharing; the full specialization outranks the partial one");
+static_assert(is_synchronizable_v<const PtrToAtomic>);
+static_assert(!is_synchronizable_v<PtrToAtomic>);
